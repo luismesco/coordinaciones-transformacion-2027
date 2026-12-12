@@ -1,0 +1,23 @@
+.eyebrow a{color:inherit}
+p.profile__state{margin:0}
+.top__inner{padding-bottom:42px}
+.borough-map{display:block;width:100%;height:auto;max-height:500px}
+.state.scheduled{stroke:var(--wine);cursor:pointer}
+.state.scheduled:hover,.state.scheduled:focus{fill:var(--wine);outline:none}
+.state.selected{fill:var(--red)}
+.cards{padding-bottom:30px}
+.broadcasts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:36px;align-items:start}
+.broadcasts .panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0}
+.panel h2{color:var(--wine);margin-top:0}
+.note,.muted{color:var(--muted);font-size:.85rem;line-height:1.5}
+main a{color:var(--wine)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.panel button,.panel .action{border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--wine);padding:8px 10px;font:inherit;font-size:.82rem;text-decoration:none;cursor:pointer}
+.panel li{margin-block:7px}
+.panel details{border-top:1px solid var(--line);padding:8px 0}
+.panel summary{cursor:pointer}
+.video{width:100%;aspect-ratio:16/9;border:0;border-radius:9px;margin-top:12px}
+@media(max-width:720px){.broadcasts{grid-template-columns:1fr}}
+.top{background:radial-gradient(ellipse at 83% 20%,#8a3034 0%,var(--wine) 70%)}
+.profile .portrait{width:100%;height:auto;aspect-ratio:9/8;object-fit:contain;object-position:center bottom;background:radial-gradient(ellipse at 50% 60%,#f8ebd9 0%,#e8d6bf 100%);border-bottom:4px solid var(--gold)}
+.profile__actions{flex-wrap:wrap}
