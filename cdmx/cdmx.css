@@ -21,3 +21,59 @@ main a{color:var(--wine)}
 .top{background:radial-gradient(ellipse at 83% 20%,#8a3034 0%,var(--wine) 70%)}
 .profile .portrait{width:100%;height:auto;aspect-ratio:9/8;object-fit:contain;object-position:center bottom;background:radial-gradient(ellipse at 50% 60%,#f8ebd9 0%,#e8d6bf 100%);border-bottom:4px solid var(--gold)}
 .profile__actions{flex-wrap:wrap}
+
+body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.top{border-bottom-width:4px}
+.top__inner{padding:12px 0;display:grid;gap:5px}
+.top h1{font-size:clamp(1.35rem,4vw,2.7rem);line-height:1.05}
+.top .eyebrow,.top .intro{margin:0}
+.top .intro{font-size:.8rem}
+.stats{gap:6px}
+.stats span{padding:4px 8px;font-size:.7rem}
+.stats b{font-size:.78rem}
+main{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:8px 0}
+.controls{padding:0;gap:8px;grid-template-columns:minmax(125px,300px) 1fr}
+.search span{position:absolute;clip-path:inset(50%)}
+.search input,.chips button{padding:6px 8px;font-size:.76rem}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0}
+.workspace .map-section,.profiles-panel{min-height:0;margin:0;padding:10px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.workspace .map-section{display:grid;grid-template-columns:none;grid-template-rows:auto minmax(0,1fr);gap:5px}
+.map-section h2,.results-head h2{font-size:clamp(1rem,2vw,1.45rem)}
+.map-section .section-kicker,.results-head .section-kicker{display:none}
+.map-section .hint,.map-section .note{font-size:.68rem;margin:3px 0}
+.map-wrap,.borough-map{height:100%;min-height:0;max-height:none}
+.profiles-panel{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:6px}
+.results-head{margin:0;align-items:center}
+.results-head p{margin:0;font-size:.72rem}
+.profile-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px}
+.profile-nav button,.profile-nav select,.sources-button{font:inherit;font-size:.78rem;border:1px solid var(--line);border-radius:8px;background:white;color:var(--wine);padding:5px 8px}
+.profile-nav button:enabled,.sources-button{cursor:pointer}
+.profile-nav button:disabled{opacity:.4}
+#agenda{display:block;padding:0;min-height:0}
+#agenda .profile{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#agenda .profile:not(:has(img)){display:flex}
+#agenda .portrait{height:100%;min-height:0;aspect-ratio:auto}
+#agenda .profile__body{padding:7px 10px;gap:4px;height:auto}
+#agenda .profile h3{font-size:clamp(1rem,2.4vw,1.6rem)}
+#agenda .profile__state,#agenda .profile__role{font-size:.74rem}
+#agenda .profile__actions{margin:0;gap:4px}
+#agenda .profile__actions .button{padding:3px 6px;font-size:.68rem}
+.sources-button{justify-self:start}
+#sources{padding:12px;max-height:90dvh}
+#sources .broadcasts{margin:0;grid-template-columns:1fr}
+#sources pre{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{padding:4px 0;font-size:.66rem}
+footer span:last-child{display:none}
+@media(max-width:650px){
+ .top__inner,main,footer{width:calc(100% - 16px)}
+ .workspace{grid-template-columns:1fr;grid-template-rows:minmax(75px,.85fr) minmax(135px,1fr);gap:5px}
+ .workspace .map-section,.profiles-panel{padding:5px 7px}
+ .map-section .hint,.map-section .note{display:none}
+ .controls{grid-template-columns:minmax(75px,1fr) auto}
+ .chips{gap:3px}
+ .chips button{padding:5px;font-size:.67rem}
+}
+@media(max-height:470px) and (min-width:480px){
+ .workspace{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+ .top .intro,.map-section .hint,.map-section .note{display:none}
+}

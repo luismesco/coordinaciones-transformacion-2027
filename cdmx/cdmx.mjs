@@ -40,6 +40,13 @@ const mapPaths = Array.from(document.querySelectorAll('[data-borough]'));
 const filterButtons = Array.from(document.querySelectorAll('[data-filter]'));
 let filter = 'all';
 let selected = '';
+let cardIndex = 0;
+const profileTypes = {
+ venustianocarranza: 'Perfil nuevo · diputada federal',
+ alvaroobregon: 'Posible reelección · alcalde en funciones',
+ iztacalco: 'Posible reelección · alcaldesa en funciones',
+ lamagdalenacontreras: 'Posible reelección · alcalde en funciones'
+};
 
 function renderAgenda() {
  const count = agenda.filter(row => row[2]).length;
@@ -51,7 +58,22 @@ function renderAgenda() {
    return matchesFilter && (!selected || selected === normalize(borough)) && normalize(borough + (name || '')).includes(query);
  });
  byId('card-count').textContent = shown.length + (shown.length === 1 ? ' alcaldía' : ' alcaldías');
- byId('agenda').replaceChildren(...shown.map(([time,borough,name,source,note]) => {
+ cardIndex = Math.min(cardIndex, Math.max(0, shown.length - 1));
+ const picker = byId('borough-select');
+ picker.replaceChildren(...shown.map(([,borough], index) => {
+   const option = element('option',borough);
+   option.value = String(index);
+   return option;
+ }));
+ picker.value = String(cardIndex);
+ picker.disabled = shown.length < 2;
+ byId('previous').disabled = cardIndex === 0;
+ byId('next').disabled = cardIndex >= shown.length - 1;
+ if (!shown.length) {
+   byId('agenda').replaceChildren(element('p','Sin alcaldías para este filtro.'));
+   return;
+ }
+ byId('agenda').replaceChildren(...shown.slice(cardIndex, cardIndex + 1).map(([time,borough,name,source,note]) => {
    const card = element('article',null,'profile');
    const body = element('div',null,'profile__body');
    const portrait = portraits[normalize(borough)];
@@ -66,7 +88,7 @@ function renderAgenda() {
    body.append(
      element('p',time + ' h · ' + borough,'profile__state'),
      element('h3',name || status),
-     element('p',note || (name ? 'Designación publicada' : 'Horario del cartel original'),'profile__role')
+     element('p',note || (name ? profileTypes[normalize(borough)] : 'Horario del cartel original'),'profile__role')
    );
    const posted = Array.from(publishedVideos).find(([,title]) => normalize(title).includes(normalize(borough.replace(/^La /,''))));
    const announcement = source || (posted && 'https://www.youtube.com/watch?v=' + posted[0]);
@@ -96,7 +118,16 @@ function selectBorough(path) {
  updateFilters();
 }
 
+byId('borough-select').addEventListener('change',event => {
+ cardIndex = Number(event.target.value);
+ renderAgenda();
+});
+byId('previous').addEventListener('click',() => { cardIndex -= 1; renderAgenda(); });
+byId('next').addEventListener('click',() => { cardIndex += 1; renderAgenda(); });
+byId('open-sources').addEventListener('click',() => byId('sources').showModal());
+
 function updateFilters() {
+ cardIndex = 0;
  for (const button of filterButtons) {
    const active = button.dataset.filter === filter;
    button.classList.toggle('active',active);
